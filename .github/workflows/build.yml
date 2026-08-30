@@ -1,0 +1,22 @@
+name: Build
+
+'on':
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Show repository status
+        run: |
+          echo "GitHub Actions is active."
+          ls -la
+          git --no-pager status --short
